@@ -1,42 +1,42 @@
-# \# D\&D 5e Battlemap Architect
+\# D\&D 5e Battlemap Architect
 
-# 
 
-# Двухэтапный скилл (`SKILL.md`) для генерации тактических карт (`battlemaps`) под D\&D 5e и VTT (Foundry, Roll20, Owlbear Rodeo). Репозиторий: \[Wainwho/dnd-battlemap-architect](https://github.com/Wainwho/dnd-battlemap-architect).
 
-# 
+Двухэтапный скилл (`SKILL.md`) для генерации тактических карт (`battlemaps`) под D\&D 5e и VTT (Foundry, Roll20, Owlbear Rodeo). Репозиторий: \[Wainwho/dnd-battlemap-architect](https://github.com/Wainwho/dnd-battlemap-architect).
 
-# Главная идея — \*\*сначала согласование планировки, потом рендер\*\*: модель не имеет права генерировать финальное изображение карты, пока вы не выберете один из 4 вариантов структуры.
 
-# 
 
-# \## Структура репозитория
+Главная идея — \*\*сначала согласование планировки, потом рендер\*\*: модель не имеет права генерировать финальное изображение карты, пока вы не выберете один из 4 вариантов структуры.
 
-# 
 
-# ```text
 
-# dnd-battlemap-architect/
+\## Структура репозитория
 
-# ├── SKILL.md
 
-# ├── README.md
 
-# ├── references/
+```text
 
-# │   ├── visual-rules.md
+dnd-battlemap-architect/
 
-# │   └── gotchas.md
+├── SKILL.md
 
-# ├── scripts/
+├── README.md
 
-# │   └── validate\_grid.py
+├── references/
 
-# └── assets/
+│   ├── visual-rules.md
 
-# &#x20;   ├── references/
+│   └── gotchas.md
 
-# &#x20;   └── anti-patterns/
+├── scripts/
+
+│   └── validate\_grid.py
+
+└── assets/
+
+&#x20;   ├── references/
+
+&#x20;   └── anti-patterns/
 
 
 
