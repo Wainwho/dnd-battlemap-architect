@@ -29,7 +29,7 @@ On every new battlemap request — even if the prompt is hyper-detailed, include
 - Interiors, dungeons, ruins, towers, caverns, river crossings, and outdoor encounter clearings.
 - Maps requiring strict orthographic geometry, readable cover, and clean prop placement.
 
-**Not this skill:** world/continent maps, hex crawls, character portraits, tokens, item icons, isometric/3D perspective art, or procedural dungeon code generators (`procedural-gen`).
+**Not this skill:** world/continent maps, hex crawls, character portraits, tokens, item icons, isometric/3D perspective art, or procedural dungeon code generators.
 
 ## Core workflow
 
@@ -94,10 +94,3 @@ Before outputting the final prompt or calling image generation:
 - **Taut or floating ropes:** Moored rowboats often get rigid or disconnected lines. Specify clean knot attachment to a post/ring with natural slack.
 - **Lost local lights:** Candles and desk lamps get washed out next to torches or magic circles. Explicitly declare the 3-tier light hierarchy.
 - **Void borders:** Dungeons without outer context look unfinished. Always specify bedrock/earth outside dungeon walls, or terrain/water outside exterior ruins.
-
-## References
-
-- `references/visual-rules.md`: Extended projection, water transparency, biome framing, and lighting examples.
-- `references/gotchas.md`: Visual stress-test breakdown and anti-pattern notes.
-- `assets/references/`: Approved top-down VTT battlemap benchmarks.
-- `assets/anti-patterns/`: Failed generations illustrating perspective, collision, and physics errors.
