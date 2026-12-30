@@ -1,0 +1,17 @@
+{
+  "name": "dnd-battlemap-architect",
+  "displayName": "D&D 5e Battlemap Architect",
+  "version": "1.0.0",
+  "description": "Two-stage D&D 5e tactical battlemap architect: proposes 4 ASCII layouts before rendering strict top-down 90-degree orthographic VTT maps.",
+  "suggestedPrompts": [
+    "Design a 20x16 dungeon treasury battlemap with a collapsed wall and glowing dragon egg altar",
+    "Create a 24x18 forest river crossing battlemap with a rickety rope bridge and ambush cover",
+    "Build a 16x12 haunted tavern cellar battlemap for a D&D 5e boss encounter"
+  ],
+  "author": {
+    "name": "Wainwho",
+    "url": "https://github.com/Wainwho"
+  },
+  "homepage": "https://github.com/Wainwho/dnd-battlemap-architect",
+  "repository": "https://github.com/Wainwho/dnd-battlemap-architect"
+}

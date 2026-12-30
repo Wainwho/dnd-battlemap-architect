@@ -1,0 +1,23 @@
+{
+  "name": "dnd-battlemap-architect",
+  "description": "Two-stage D&D 5e tactical battlemap architect: proposes 4 ASCII layouts before rendering strict top-down 90-degree orthographic VTT maps.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Wainwho",
+    "url": "https://github.com/Wainwho"
+  },
+  "homepage": "https://github.com/Wainwho/dnd-battlemap-architect",
+  "repository": "https://github.com/Wainwho/dnd-battlemap-architect",
+  "license": "MIT",
+  "keywords": [
+    "dnd",
+    "dnd-5e",
+    "battlemap",
+    "vtt",
+    "foundry",
+    "roll20",
+    "owlbear-rodeo",
+    "tactical-map",
+    "skill"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "dnd-battlemap-architect",
+  "version": "1.0.0",
+  "description": "Two-stage D&D 5e tactical battlemap architect: proposes 4 ASCII layouts before rendering strict top-down 90-degree orthographic VTT maps."
+}

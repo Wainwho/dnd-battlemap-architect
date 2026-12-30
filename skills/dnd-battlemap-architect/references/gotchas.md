@@ -1,0 +1,71 @@
+# Gotchas & Anti-Patterns
+
+Common AI battlemap generation bugs discovered during stress-testing, paired with visual anti-pattern evidence and exact prompt fixes.
+
+## 1. Side-Profile Vertical Objects (Eggs, Ovens, Anvils, Fireplaces)
+
+- **Symptom:** Standing objects (dragon eggs in bowls, bakery ovens, blacksmith anvils, stone fireplaces, wall tool racks) render in front/side profile or 3/4 elevation inside a top-down room, breaking the 90° orthographic illusion.
+- **Visual evidence:**
+  - [01-characters-compass-side-profile-ovens.jpeg](../assets/anti-patterns/01-characters-compass-side-profile-ovens.jpeg) — row of arched ovens drawn in front elevation.
+  - [03-side-profile-anvil-forge-tools.jpeg](../assets/anti-patterns/03-side-profile-anvil-forge-tools.jpeg) — anvil, forge dome, and hanging wall tools drawn in side/front profile.
+  - [04-severe-well-perspective-void-border.jpeg](../assets/anti-patterns/04-severe-well-perspective-void-border.jpeg) — fireplace and windows rendered upright on angled wall facades.
+- **Fix:** Explicitly forbid profile views and describe the top-down crown silhouette:
+  `viewed strictly from directly above (90-degree top-down cross-section / crown silhouette), NOT side-profile or 3/4 elevation; standing eggs as a nearly round or slightly oval crown silhouette, NOT elongated side-profile egg shape.`
+
+## 2. Inward "Well" Perspective Wall Collapse
+
+- **Symptom:** Exterior walls angle inward toward the center floor, exposing tall interior wall facades that eat into playable perimeter squares and turn rooms into funnels.
+- **Visual evidence:**
+  - [02-white-void-inward-wall-collapse.jpeg](../assets/anti-patterns/02-white-void-inward-wall-collapse.jpeg) — all four walls visibly taper inward with exposed brick side faces.
+  - [04-severe-well-perspective-void-border.jpeg](../assets/anti-patterns/04-severe-well-perspective-void-border.jpeg) — severe funnel distortion on all wooden walls and windows.
+- **Fix:** Lock `strict top-down orthographic 90-degree flat-lay, zero perspective distortion, no vanishing point, no inward well-like wall collapse; walls shown strictly as clean flat top caps with tight floor drop shadows.`
+
+## 3. Characters, NPCs, Compass Roses & Scale Bars on VTT Maps
+
+- **Symptom:** Image generators default to old-school tabletop cartography clichés — baking in NPCs, compass roses (`N/S`), scale bars, or corner labels — which ruins VTT token playability.
+- **Visual evidence:**
+  - [01-characters-compass-side-profile-ovens.jpeg](../assets/anti-patterns/01-characters-compass-side-profile-ovens.jpeg) — four bakers drawn on the floor, a compass rose in the top-right corner, and a scale bar in the bottom-left.
+- **Fix:** Explicitly include `strictly no characters, no NPCs, no creatures, no tokens, no compass roses, no scale bars, no text, no labels, no numbers, no watermarks.`
+
+## 4. Empty White, Black, or Parchment Void Borders
+
+- **Symptom:** Buildings and dungeon chambers sit isolated inside a blank flat background instead of believable surroundings.
+- **Visual evidence:**
+  - [02-white-void-inward-wall-collapse.jpeg](../assets/anti-patterns/02-white-void-inward-wall-collapse.jpeg) — harsh pure white void outside the walls.
+  - [01-characters-compass-side-profile-ovens.jpeg](../assets/anti-patterns/01-characters-compass-side-profile-ovens.jpeg) and [04-severe-well-perspective-void-border.jpeg](../assets/anti-patterns/04-severe-well-perspective-void-border.jpeg) — flat empty parchment margin around the structure.
+- **Fix:** Always define outer framing context (`surrounded outside by dark stone bedrock and fractured rock` for dungeons; `dirt yard, grass, boulders, paths, or water` for exteriors).
+
+## 5. Statues & Props Clipping Into Treasure or Rubble
+
+- **Symptom:** In dense rooms (treasuries, armories, vaults), pedestals and statues spawn on top of coin piles, chests, weapons, or scattered bricks.
+- **Fix:** `every statue, pedestal, chest, and furniture piece must stand strictly on clear, flat floor tiles with a small empty buffer zone around its base. Zero overlapping, stacking, or clipping.`
+
+## 6. Floating Spans, Disconnected Walls & Chasm-Split Columns
+
+- **Symptom:** Fallen pillars, planks, or bridges over chasms terminate in mid-air without resting supports, fissures cut through standing columns, or interior wall segments float disconnected from doorways.
+- **Visual evidence:**
+  - [04-severe-well-perspective-void-border.jpeg](../assets/anti-patterns/04-severe-well-perspective-void-border.jpeg) — floating center partition stub detached from walls and doorway logic.
+- **Fix:** `every fallen pillar, plank, or bridge must rest on two clear supports or lie completely flat on the floor; never split standing columns with a chasm seam; all walls must connect cleanly with deliberate doorways.`
+
+## 7. Furniture Blocking Doorways & Thresholds
+
+- **Symptom:** Bookshelves, barrels, chests, and cabinets creep across doorframes, thresholds, or stair landings in tight interiors.
+- **Fix:** `keep wall furniture and chests flush against solid walls only, leaving clear open floor buffer space around all doors, stairs, and thresholds.`
+
+## 8. Taut or Floating Ropes & Asymmetric Paired Props
+
+- **Symptom:** Mooring lines on boats, bridge ropes, or bellows attachments render as rigid floating rods or detach from posts; paired objects (oars, double gates, chairs) warp unevenly.
+- **Visual evidence:**
+  - [03-side-profile-anvil-forge-tools.jpeg](../assets/anti-patterns/03-side-profile-anvil-forge-tools.jpeg) — awkwardly floating bellows nozzle disconnected from the forge body.
+- **Fix:** `ropes, tethers, and mechanical linkages must attach cleanly to posts, rings, or fixtures with natural slack; paired props (oars, chairs, gates) must match in geometry.`
+
+## 9. Washed-Out Local Lights
+
+- **Symptom:** Candles, lanterns, and desk lamps lose all visible glow when bright torches, hearths, or glowing ritual circles are present.
+- **Fix:** Explicitly declare the 3-tier light hierarchy (primary, secondary, local accent) and require tight, readable halos around small light sources.
+
+## Negative Layout Guard (Quick Append)
+
+```text
+negative layout: floating props, clipped pedestals, statues inside chests, overlapping entities, elongated side-profile eggs, side-profile anvils or ovens, perspective walls, inward well-like wall collapse, blocked doorways, disconnected bridges, empty void borders, characters, NPCs, tokens, compass rose, scale bar, text, watermarks.
+```
