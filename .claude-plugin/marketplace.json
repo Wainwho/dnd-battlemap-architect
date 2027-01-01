@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Two-stage D&D 5e tactical battlemap architect skill for VTT encounters.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "dnd-battlemap-architect",
-      "description": "Two-stage D&D 5e tactical battlemap architect: proposes 4 ASCII layouts before rendering strict top-down 90-degree orthographic VTT maps.",
-      "version": "1.0.0",
+      "description": "Two-stage D&D 5e tactical battlemap architect: proposes 4 ASCII layouts before rendering strict 90-degree nadir 2D hand-inked VTT maps.",
+      "version": "1.1.0",
       "source": "./"
     }
   ]

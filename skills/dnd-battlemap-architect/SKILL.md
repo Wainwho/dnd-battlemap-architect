@@ -10,36 +10,36 @@ license: MIT
 compatibility: Works in any Agent Skills runtime; optional Python 3.9+ for scripts/validate_grid.py.
 metadata:
   author: Wainwho
-  version: "1.0.0"
+  version: "1.1.0"
   repository: https://github.com/Wainwho/dnd-battlemap-architect
 ---
 
 # D&D 5e Battlemap Architect
 
-Design playable, tactically readable, logically grounded D&D 5e combat maps in **strictly two stages**. Core principle: **layout before rendering** — never generate the final image or output the final rendering prompt before the user explicitly approves a layout structure.
+Design playable, tactically readable, logically grounded D&D 5e combat maps in **strictly two stages**. Core principle: **layout before drawing** — never generate the final image or output the final image prompt before the user explicitly approves a layout structure.
 
 ## HARD GATE — Mandatory First Response (Do Not Skip)
 
 On every new battlemap request — even if the prompt is hyper-detailed, includes exact dimensions, or says "draw / generate / нарисуй" — **turn 1 MUST contain Stage 1 ONLY (4 layout variants)**.
 
-- **FORBIDDEN on turn 1:** Calling any image-generation tool for the final map, outputting the final English rendering prompt, or skipping the 4 ASCII layouts.
+- **FORBIDDEN on turn 1:** Calling any image-generation tool for the final map, outputting the final English image prompt, or skipping the 4 ASCII layouts.
 - **REQUIRED on turn 1:**
   1. Confirm grid size (default `16x12`, or custom if specified), scale (`1 square = 5 ft`), and grid mode (`no grid` by default for VTT, or `square grid` / `hex grid` when requested).
   2. Present **4 structurally distinct ASCII layout variants** with a unified legend and key objects list.
-  3. End with the exact question: *"Which layout variant do you approve (1–4), and what edits should I apply before rendering?"*
+  3. End with the exact question: *"Which layout variant do you approve (1–4), and what edits should I apply before generating the map?"*
 - **ONLY proceed to Stage 2** after the user explicitly selects a variant (e.g., "Variant 2", "3 вариант", "go with 1") OR explicitly overrides the gate (e.g., "skip layouts, generate now").
 
 | Rationalization to Reject | Reality |
 | --- | --- |
 | "The user gave exact dimensions and props, so layout is already decided." | Prop lists do not resolve choke points, sightlines, or flanking geometry. Run Stage 1. |
 | "The user said 'draw it now' / 'нарисуй'." | A normal generation request is not a gate override; only an explicit request to skip layouts overrides Stage 1. |
-| "I'll include the final prompt below the 4 variants to save a turn." | Violates the hard gate and tempts premature rendering before edits. Stop after Stage 1. |
+| "I'll include the final prompt below the 4 variants to save a turn." | Violates the hard gate and tempts premature generation before edits. Stop after Stage 1. |
 
 ## When to Use
 
 - Tactical combat battlemaps for D&D 5e and VTT (Foundry VTT, Roll20, Owlbear Rodeo).
-- Interiors, dungeons, vaults, ruins, towers, caverns, bridges, river crossings, and outdoor encounter clearings.
-- Scenes requiring strict 90° orthographic geometry, readable cover, clean prop collision, and VTT-ready framing.
+- Interiors, taverns, dungeons, vaults, ruins, towers, caverns, bridges, river crossings, and outdoor encounter clearings.
+- Scenes requiring true 90° zenith architectural floorplan geometry, flat 2D hand-inked watercolor cartography style, readable cover, and clean prop collision.
 
 **Do NOT use for:** world/continent maps, overland hex crawls, character portraits, tokens, item icons, isometric/3D perspective illustrations, or procedural dungeon code generators.
 
@@ -49,7 +49,7 @@ On every new battlemap request — even if the prompt is hyper-detailed, include
 
 1. Lock grid dimensions, scale (`1 square = 5 ft`), and grid mode (`no grid` by default).
 2. Propose **4 structurally distinct variants**:
-   - **Variant 1 — Classic / Tactical:** clear front line, balanced symmetry or focal axis.
+   - **Variant 1 — Classic / Tactical:** clear front line, readable focal axis, natural lived-in asymmetry (avoid sterile mirror-symmetry).
    - **Variant 2 — Asymmetric / Flanking:** choke points, bypass corridors, secondary routes.
    - **Variant 3 — Multi-level / Hazard:** cliffs, water, pits, breaches, tunnels, elevation shifts.
    - **Variant 4 — Compact / Dense:** barricades, pillars, tight control zones, ambush pockets.
@@ -66,7 +66,7 @@ On every new battlemap request — even if the prompt is hyper-detailed, include
      - `^` — elevation / stairs / dais
      - `~` — water / chasm / hazard
      - `*` — light source
-   - Key objects list.
+   - Key objects list (for multi-floor buildings, also lock shared stair landing coordinates and load-bearing column coordinates across floors).
 4. *(Optional validation)* When shell access and Python 3.9+ are available, verify ASCII grids for exact dimensions, legend compliance, and BFS floor connectivity before replying:
    ```bash
    python3 scripts/validate_grid.py --size 16x12 path/to/layout.txt
@@ -77,8 +77,9 @@ On every new battlemap request — even if the prompt is hyper-detailed, include
 ### Stage 2: Final Map Generation (Approval Required)
 
 1. Restate the approved variant number and any user adjustments.
-2. Assemble one **unified English prompt** combining the scene description with all 4 **Mandatory Prompt Blocks** below.
-3. Select the matching `aspect_ratio` from the table below and call the image generator (if available). If no image-generation tool is available, output the complete ready-to-paste English prompt and recommended `aspect_ratio`.
+2. Assemble one **unified English image prompt** combining the scene description with all 4 **Mandatory Prompt Blocks** below. Never ask the user to upload reference images — the self-contained **2D Ink & Watercolor Style DNA** in Block 3 carries the entire visual style automatically.
+3. **HARD STYLE BAN (NEVER VIOLATE):** Under NO circumstances use anything related to **RPG Maker** (no RPG Maker style, no RPG Maker tilesets, no RPG Maker sprites, no 2.5D JRPG tile aesthetic). Also never use `"render"`, `"3D"`, `"CGI"`, `"cinematic"`, or `"photorealistic"` in positive descriptions. Describe the medium strictly as a **flat 2D hand-inked pen-and-watercolor architectural floorplan illustration** and explicitly forbid RPG Maker style and vertical facades.
+4. Select the matching `aspect_ratio` from the table below and call the image generator (if available). If no image-generation tool is available, output the complete ready-to-paste English prompt and recommended `aspect_ratio`.
 
 | Grid Proportions (W×H) | Recommended `aspect_ratio` |
 | --- | --- |
@@ -91,51 +92,51 @@ On every new battlemap request — even if the prompt is hyper-detailed, include
 
 ## Mandatory Prompt Blocks
 
-Include all 4 blocks in every Stage 2 English rendering prompt (adapt object examples to the scene):
+Include all 4 blocks in every Stage 2 English prompt (adapt object examples to the scene):
 
-### 1. Projection & Anti-Profile
+### 1. True 90° Zenith Architectural Floorplan & Anti-RPG-Maker Lock
 
-> strict top-down orthographic 90-degree flat-lay D&D battlemap, zero perspective distortion, no vanishing point, no inward well-like wall collapse. All vertical and volumetric objects rendered strictly from directly above (crown silhouette): standing eggs (including dragon eggs in bowls) as a nearly round or slightly oval crown silhouette from directly above, NOT elongated side-profile egg shape; pillars, barrels, wells, bowls, and shafts as crisp circles or cross-sections; statues and figures strictly as top-down helmets, shoulders, and circular bases; ovens, forges, anvils, and fireplaces strictly from top-down cross-section, never front or 3/4 side profile.
+> Flat 2D architectural floorplan map viewed from a dead-vertical 90-degree zenith camera perfectly perpendicular to the floor plane (horizontal blueprint section cut), zero perspective distortion, no vanishing point, no inward well-like wall collapse, completely flat 2D plan projection — strictly NEVER use anything related to RPG Maker (NO RPG Maker style, NO RPG Maker tilesets, NO 2.5D JRPG oblique camera tilt, NO 3/4 angled view). ZERO visible vertical wall facades, ZERO visible front faces of shelves, cabinets, bars, arched doors, chair backs, table legs, or railing balusters anywhere on the map. Every wall is drawn strictly as a thin flat horizontal cross-section band showing only its top cap thickness. Per-object flat plan silhouettes: doors shown strictly as thin top-edge timber lines or flat swing leaves in the wall gap (never upright arched doors with visible panels or handles); pillars and columns as flat square or circular cross-section caps on the floor (never vertical standing posts showing height); bars, counters, and wall shelves as flat rectangular tabletop strips only (never front-facing wall shelves with standing bottles); barrels, bowls, wells, and standing eggs (including dragon eggs) as crisp circular or slightly oval top-down crown silhouettes (never side-profile ovals or front spigots); tables, benches, and chairs as flat top surfaces only (never visible legs or upright chair backs); balcony railings as a single thin flat top-down handrail line (never rows of upright vertical balusters); ovens, forges, anvils, fireplaces, and statues strictly as flat 90-degree overhead plan footprints.
 
-### 2. Collision, Grounding & Support Physics
+### 2. Collision, Grounding, Support Physics & Multi-Floor Consistency
 
-> Strict collision and grounding rules: every statue, pedestal, chest, barrel, and furniture piece must stand strictly on clear, flat floor tiles with a small empty buffer zone around its base. Zero overlapping, stacking, or clipping: statues and pedestals must NEVER stand on top of coin piles, chests, weapons, chalices, rubble, or bricks. Keep all props logically grounded (chests and barrels flush against solid walls or alcoves, loose coins and gems only around treasure clusters, broken bricks only near breaches). Support & spans: every fallen pillar, plank, or bridge must rest on two clear supports or lie completely flat on the floor; never split standing columns with a chasm seam. Doorway & corner clearance: leave clear buffer space away from doors, stairs, and thresholds. Tethers & pairs: ropes and mooring lines must attach cleanly to a post/ring with natural slack; paired props (oars, chairs, gates) must match in geometry.
+> Strict collision and grounding rules: every statue, pedestal, chest, barrel, and furniture piece sits cleanly on clear, flat floor tiles with a small empty buffer around its base. Zero overlapping, stacking, or clipping: statues and pedestals must NEVER sit on top of coin piles, chests, weapons, chalices, rubble, or bricks. Keep all props logically grounded (chests and barrels flush against solid walls or alcoves, loose coins and gems only around treasure clusters, broken debris only near breaches). Support & spans: every fallen pillar, plank, or bridge rests on two clear supports or lies completely flat on the floor; never split standing columns with a chasm seam. Doorway, stair & corner clearance: leave open floor buffer space around all doors, stair landings, and thresholds; every staircase begins and ends at a real walkable landing, never dead-ending into a blank wall or mid-air. Tethers & pairs: ropes and mooring lines attach cleanly to posts or rings with natural slack; paired props (oars, chairs, gates) match in geometry. Multi-floor rule (when drawing upper floors): match the exact outer wall footprint, stair landing coordinates, and load-bearing columns of Floor 1; NEVER draw ground-floor street doors or porches on upper floors; any open mezzanine cutout overlooking Floor 1 shows the lower floor visibly darkened and muted in contrast so the walkable upper level reads immediately.
 
-### 3. Light Hierarchy & VTT Cleanliness
+### 3. Self-Contained 2D Hand-Inked Style DNA, Lighting & VTT Cleanliness
 
-> Light hierarchy: distinguish primary light (ritual circles, skylights, glowing artifacts), secondary light (wall torches, braziers, hearths), and local accents (candles, desk lamps, lanterns) so small lights remain readable with tight local halos. Surround the location with believable context outside the walls (dark stone bedrock for dungeons; forest, paths, cliffs, or semi-transparent water with foam and submerged rubble for exteriors — no arbitrary empty white, black, or parchment void borders). Painterly dark-fantasy VTT render with dense shadow contrast, readable cover boundaries, and environmental storytelling (cracks, moss, debris, soot). Strictly no characters, no NPCs, no tokens, no compass roses, no scale bars, no text, no labels, no numbers, no watermarks. `[no grid / square grid / hex grid]`.
+> Visual medium & style: flat 2D hand-drawn pen-and-ink and matte watercolor tabletop RPG battlemap illustration (hand-inked indie VTT cartography aesthetic like Czepeku and 2-Minute Tabletop). Crisp, uniform fine dark-brown/black ink linework outlining every wall cap, floorboard seam, stone flagstone, foliage cluster, and prop; soft flat matte gouache and watercolor color washes in muted natural earthy tones with gentle cel-shaded transitions; clean flat translucent directional drop-shadows offset consistently to one side to indicate height. Zero specular highlights, zero glossy varnished wood sheen, zero metallic bloom, zero digital airbrushing, zero 3D beveled textures. Natural lived-in organic asymmetry (avoid sterile mirror-symmetry). Framing & outer context: for buildings, the structure occupies roughly 60–75% of the frame surrounded by generous outdoor ground (cobblestones, dirt yard, autumn trees, grass, fences, rocks, wagons); for dungeons, surround exterior walls with dark stone bedrock and fractured earth; for exteriors, frame naturally with forest canopies, cliffs, or semi-transparent water with foam and submerged rubble — never empty white, black, or parchment void borders. Subtle 3-tier lighting (primary focal light, warm secondary hearth/torch pools, delicate local candle/lantern halos that stay readable without washing out the matte ink linework). Strictly no characters, no NPCs, no tokens, no compass roses, no scale bars, no text, no labels, no numbers, no watermarks. `[no grid / square grid / hex grid]`.
 
-### 4. Negative Layout Guard
+### 4. Negative Layout & Style Guard
 
-> negative layout: floating props, clipped pedestals, statues inside chests, overlapping entities, elongated side-profile eggs, side-profile anvils or ovens, perspective walls, inward well-like wall collapse, blocked doorways, disconnected bridges, empty void borders, characters, NPCs, tokens, compass rose, scale bar, text, watermarks.
+> negative layout: anything related to RPG Maker, RPG Maker style, RPG Maker tileset, RPG Maker sprites, 2.5D JRPG oblique camera tilt, 3/4 angled perspective, isometric projection, visible vertical wall facades, front-facing wall shelves or bottle racks, upright arched doors with visible handles, standing vertical pillar shafts, visible table legs or chair backs, front-facing balcony balusters, glossy varnished wood, plastic sheen, specular highlights, volumetric neon orange glow, airbrushed shading, floating props, clipped pedestals, statues inside chests, overlapping entities, elongated side-profile eggs, side-profile anvils or ovens, inward well-like wall collapse, blocked doorways, stairs dead-ending into walls, ground-floor street door on an upper floor, disconnected bridges, empty void borders, characters, NPCs, tokens, compass rose, scale bar, text, watermarks.
 
 ## Pre-Render Verification Checklist
 
 Before outputting the Stage 2 prompt or calling image generation, verify every item:
 
 1. **Hard Gate passed?** User explicitly picked a variant (`1–4`) or overrode the gate.
-2. **Projection locked?** `strict top-down orthographic 90-degree` and anti-profile wording included for all vertical objects.
-3. **Clearances respected?** Doors, stairs, and thresholds have open floor buffers free of blocking props.
-4. **Supports valid?** All fallen columns, planks, and bridges rest on two clear supports or lie flat.
-5. **Outer context defined?** Bedrock, terrain, forest, or water surrounds exterior walls (no blank void).
+2. **True 90° zenith & Anti-RPG-Maker locked?** Explicitly forbids anything related to RPG Maker (`NO RPG Maker style, NO RPG Maker tilesets, NO 2.5D oblique tilt`) and `visible vertical facades`, using `dead-vertical 90-degree zenith architectural floorplan` with flat-plan wording for walls, doors, pillars, shelves, railings, and stairs.
+3. **Pure 2D ink-and-watercolor style locked?** Zero positive uses of `"render"`, `"3D"`, `"CGI"`, `"cinematic"`, or `"photorealistic"`; specifies crisp dark ink lineart, matte watercolor/gouache washes, and flat directional drop shadows.
+4. **Clearances & multi-floor logic valid?** Doors and stair landings connect logically; upper floors omit ground-floor street entrances and align stairs/columns with Floor 1.
+5. **Supports & outer framing valid?** Fallen columns/bridges have two clear supports; buildings occupy ~60–75% of the frame with generous exterior context (no void borders).
 6. **VTT clean?** Excludes characters, tokens, compass/scale bars, text, and watermarks, and states exact grid mode.
 
 ## Common Mistakes (Quick Reference)
 
 | Failure Mode | Prompt Fix |
 | --- | --- |
-| Side-profile eggs, ovens, anvils, or fireplaces | Force `crown silhouette / top-down cross-section from directly above, NOT side profile`. |
-| Inward "well" wall perspective collapse | Lock `zero perspective distortion, no vanishing point, no inward well-like wall collapse`. |
+| RPG Maker / 2.5D oblique tilt (vertical shelves, pillars, arched doors, balusters, boxy tiles) | Explicitly forbid **anything related to RPG Maker** (`NEVER use RPG Maker style, RPG Maker tilesets, or 2.5D oblique tilt`); lock `dead-vertical 90-degree zenith architectural floorplan, horizontal section cut, ZERO visible vertical facades`. |
+| Glossy varnished look instead of matte 2D ink-and-watercolor style | Specify `flat 2D pen-and-ink + matte watercolor/gouache illustration, uniform fine dark ink linework, flat translucent drop shadows, zero specular sheen`. |
+| Broken multi-floor maps (street door on Floor 2, stairs leading nowhere) | Enforce multi-floor footprint/stair lock; forbid ground-floor doors on upper floors; darken/mute open atrium cutouts. |
+| Side-profile eggs, ovens, anvils, or fireplaces | Force `crown silhouette / flat 90-degree overhead plan footprint, NOT side profile`. |
 | Statues/pedestals clipping into treasure or rubble | Require clear floor tiles + empty base buffer zone; forbid stacking. |
-| Floating spans or chasm-split columns | Require two clear support points or flat placement; forbid fissure-split standing columns. |
-| Blank white/parchment/black borders | Explicitly specify bedrock, earth, forest canopy, cliffs, or water outside walls. |
-| NPCs, compass roses, or scale bars drawn on map | Explicitly ban `characters, NPCs, tokens, compass roses, scale bars, text, watermarks`. |
+| Box jammed edge-to-edge, void borders, or NPCs/compass on map | Keep building to ~60–75% of canvas with generous outdoor terrain; ban `characters, NPCs, tokens, compass rose, scale bar, text, watermarks`. |
 
 For detailed breakdowns and visual examples, consult the bundled references below.
 
 ## References & Assets
 
-- [Visual Rules & Projection Standards](./references/visual-rules.md) — extended projection, biome framing, water transparency, elevation, and 3-tier lighting guidelines.
-- [Gotchas & Anti-Patterns](./references/gotchas.md) — stress-tested generation bugs paired with exact prompt fixes.
+- [Visual Rules & Projection Standards](./references/visual-rules.md) — extended 90° zenith geometry, 2D pen-and-ink watercolor style DNA, biome framing, multi-floor standards, water transparency, and lighting guidelines.
+- [Gotchas & Anti-Patterns](./references/gotchas.md) — stress-tested generation bugs (including oblique vertical facades, pink-elephant prompt triggers & multi-floor failures) paired with exact prompt fixes.
 - [Visual Asset Catalog](./references/asset-catalog.md) — annotated index of approved benchmarks in `assets/references/` and failed renders in `assets/anti-patterns/`.
 - [ASCII Grid Validator](./scripts/validate_grid.py) — Python CLI validating grid dimensions, legend symbols, entrances, and BFS reachability.
